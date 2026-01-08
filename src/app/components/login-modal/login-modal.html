@@ -1,0 +1,91 @@
+<div class="modal-overlay" *ngIf="isVisible$ | async" (click)="close()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <button class="close-btn" (click)="close()">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <div class="modal-header">
+            <h2>Welcome!</h2>
+            <p>{{ isLoginMode ? 'Please Login to continue' : 'Create your account' }}</p>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <!-- Signup Only Fields -->
+            <ng-container *ngIf="!isLoginMode">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" formControlName="name" placeholder="Enter full name"
+                        [class.error]="loginForm.get('name')?.invalid && loginForm.get('name')?.touched">
+                </div>
+
+                <div class="form-group">
+                    <label>Country</label>
+                    <div class="select-wrapper">
+                        <select formControlName="country"
+                            [class.error]="loginForm.get('country')?.invalid && loginForm.get('country')?.touched">
+                            <option value="" disabled selected>Select Country</option>
+                            <option *ngFor="let c of countries" [value]="c.code">{{ c.name }}</option>
+                        </select>
+                        <span class="chevron">▾</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <div class="phone-input-group">
+                        <span class="prefix">+00</span>
+                        <input type="tel" formControlName="phone" placeholder="Enter phone number"
+                            [class.error]="loginForm.get('phone')?.invalid && loginForm.get('phone')?.touched">
+                    </div>
+                </div>
+            </ng-container>
+
+            <!-- Common Fields -->
+            <div class="form-group">
+                <label>{{ isLoginMode ? 'Email / Phone Number' : 'Email Address' }}</label>
+                <input type="text" formControlName="email"
+                    [placeholder]="isLoginMode ? 'user@readygrocery.com' : 'Enter email address'"
+                    [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+            </div>
+
+            <div class="form-group">
+                <label>{{ isLoginMode ? 'Password' : 'Create Password' }}</label>
+                <div class="password-wrapper">
+                    <input [type]="showPassword ? 'text' : 'password'" formControlName="password"
+                        [placeholder]="isLoginMode ? '••••••' : 'Enter Password'"
+                        [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+                    <button type="button" class="toggle-password" (click)="togglePassword()">
+                        <svg *ngIf="!showPassword" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor"
+                            stroke-width="2" fill="none">
+                            <path
+                                d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                            </path>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                        </svg>
+                        <svg *ngIf="showPassword" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor"
+                            stroke-width="2" fill="none">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="forgot-password" *ngIf="isLoginMode">
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="submit-btn" [disabled]="loginForm.invalid">
+                {{ isLoginMode ? 'Log in' : 'Sign Up' }}
+            </button>
+
+            <div class="footer-text">
+                {{ isLoginMode ? "Don't have an account?" : "Already have an account?" }}
+                <a href="javascript:void(0)" (click)="toggleMode()">{{ isLoginMode ? 'Sign Up' : 'Log in' }}</a>
+            </div>
+        </form>
+    </div>
+</div>

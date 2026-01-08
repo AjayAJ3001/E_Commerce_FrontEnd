@@ -1,0 +1,126 @@
+<app-navbar (categorySelected)="onCategorySelected($event)" (searchQuery)="onSearch($event)">
+</app-navbar>
+
+<main class="main-content">
+    <!-- Hero Banner Section -->
+    <app-hero-banner *ngIf="!selectedCategory && !searchQuery"
+        (categorySelected)="onCategorySelected($event)"></app-hero-banner>
+
+    <!-- Category Scroll Section -->
+    <section class="category-section" *ngIf="!selectedCategory && !searchQuery">
+        <div class="section-header">
+            <h2>Shop by Category</h2>
+            <div class="scroll-controls">
+                <span class="scroll-hint">Swipe to explore →</span>
+            </div>
+        </div>
+
+        <div class="category-scroll-container">
+            <div class="category-slider">
+                <div class="category-card fruits-card" (click)="onCategorySelected('fruits')">
+                    <div class="card-glow"></div>
+                    <div class="icon-wrapper fruits">
+                        <img src="https://img.icons8.com/color/96/apple.png" alt="Fruits" class="category-img">
+                    </div>
+                    <h3>Fruits</h3>
+                    <p>Fresh & Organic</p>
+                </div>
+                <div class="category-card vegetables-card" (click)="onCategorySelected('vegetables')">
+                    <div class="card-glow"></div>
+                    <div class="icon-wrapper vegetables">
+                        <img src="https://img.icons8.com/color/96/broccoli.png" alt="Vegetables" class="category-img">
+                    </div>
+                    <h3>Vegetables</h3>
+                    <p>Farm Fresh</p>
+                </div>
+                <div class="category-card medicine-card" (click)="onCategorySelected('medicine')">
+                    <div class="card-glow"></div>
+                    <div class="icon-wrapper medicine">
+                        <img src="https://img.icons8.com/color/96/pills.png" alt="Medicine" class="category-img">
+                    </div>
+                    <h3>Medicine</h3>
+                    <p>Healthcare</p>
+                </div>
+                <div class="category-card electronics-card" (click)="onCategorySelected('electronics')">
+                    <div class="card-glow"></div>
+                    <div class="icon-wrapper electronics">
+                        <img src="https://img.icons8.com/color/96/iphone.png" alt="Electronics" class="category-img">
+                    </div>
+                    <h3>Electronics</h3>
+                    <p>Latest Tech</p>
+                </div>
+                <div class="category-card clothing-card" (click)="onCategorySelected('clothing')">
+                    <div class="card-glow"></div>
+                    <div class="icon-wrapper clothing">
+                        <img src="https://img.icons8.com/color/96/clothes.png" alt="Clothing" class="category-img">
+                    </div>
+                    <h3>Clothing</h3>
+                    <p>Fashion</p>
+                </div>
+                <div class="category-card books-card" (click)="onCategorySelected('books')">
+                    <div class="card-glow"></div>
+                    <div class="icon-wrapper books">
+                        <img src="https://img.icons8.com/color/96/book-stack.png" alt="Books" class="category-img">
+                    </div>
+                    <h3>Books</h3>
+                    <p>Learning</p>
+                </div>
+                <div class="category-card home-garden-card" (click)="onCategorySelected('home-garden')">
+                    <div class="card-glow"></div>
+                    <div class="icon-wrapper home-garden">
+                        <img src="https://img.icons8.com/color/96/potted-plant.png" alt="Home" class="category-img">
+                    </div>
+                    <h3>Home & Garden</h3>
+                    <p>Decor</p>
+                </div>
+                <div class="category-card sports-card" (click)="onCategorySelected('sports')">
+                    <div class="card-glow"></div>
+                    <div class="icon-wrapper sports">
+                        <img src="https://img.icons8.com/color/96/basketball.png" alt="Sports" class="category-img">
+                    </div>
+                    <h3>Sports</h3>
+                    <p>Fitness</p>
+                </div>
+                <div class="category-card beauty-card" (click)="onCategorySelected('beauty')">
+                    <div class="card-glow"></div>
+                    <div class="icon-wrapper beauty">
+                        <img src="https://img.icons8.com/color/96/lipstick.png" alt="Beauty" class="category-img">
+                    </div>
+                    <h3>Beauty</h3>
+                    <p>Glow</p>
+                </div>
+                <div class="category-card grocery-card" (click)="onCategorySelected('grocery')">
+                    <div class="card-glow"></div>
+                    <div class="icon-wrapper grocery">
+                        <img src="https://img.icons8.com/color/96/flour.png" alt="Grocery" class="category-img">
+                    </div>
+                    <h3>Grocery</h3>
+                    <p>Essentials</p>
+                </div>
+                <div class="category-card snacks-card" (click)="onCategorySelected('snacks')">
+                    <div class="card-glow"></div>
+                    <div class="icon-wrapper snacks">
+                        <img src="https://img.icons8.com/color/96/potato-chips.png" alt="Snacks" class="category-img">
+                    </div>
+                    <h3>Snacks</h3>
+                    <p>Treats</p>
+                </div>
+                <div class="category-card offers-card" (click)="onCategorySelected('offers')">
+                    <div class="card-glow"></div>
+                    <div class="icon-wrapper offers">
+                        <img src="https://img.icons8.com/color/96/discount.png" alt="Offers" class="category-img">
+                    </div>
+                    <h3>Offers</h3>
+                    <p>Best Deals</p>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="scroll-progress"></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="product-list-section">
+        <app-product-list [selectedCategory]="selectedCategory" [searchQuery]="searchQuery"></app-product-list>
+    </div>
+</main>

@@ -1,0 +1,43 @@
+<div class="hero-banner">
+  <div class="hero-slide" [class.active]="currentSlide === 0">
+    <div class="hero-content">
+      <h1 class="hero-title">{{ slides[0].title }}</h1>
+      <p class="hero-subtitle">{{ slides[0].subtitle }}</p>
+      <p class="hero-description">{{ slides[0].description }}</p>
+      <button class="hero-btn" (click)="shopNow(slides[0].category)">Shop Now</button>
+    </div>
+    <div class="hero-image">
+      <img [src]="slides[0].image" [alt]="slides[0].title">
+    </div>
+  </div>
+  
+  <div class="hero-slide" [class.active]="currentSlide === 1">
+    <div class="hero-content">
+      <h1 class="hero-title">{{ slides[1].title }}</h1>
+      <p class="hero-subtitle">{{ slides[1].subtitle }}</p>
+      <p class="hero-description">{{ slides[1].description }}</p>
+      <button class="hero-btn" (click)="shopNow(slides[1].category)">Shop Now</button>
+    </div>
+    <div class="hero-image">
+      <img [src]="slides[1].image" [alt]="slides[1].title">
+    </div>
+  </div>
+  
+  <div class="hero-slide" [class.active]="currentSlide === 2">
+    <div class="hero-content">
+      <h1 class="hero-title">{{ slides[2].title }}</h1>
+      <p class="hero-subtitle">{{ slides[2].subtitle }}</p>
+      <p class="hero-description">{{ slides[2].description }}</p>
+      <button class="hero-btn" (click)="shopNow(slides[2].category)">Shop Now</button>
+    </div>
+    <div class="hero-image">
+      <img [src]="slides[2].image" [alt]="slides[2].title">
+    </div>
+  </div>
+  
+  <div class="hero-dots">
+    <span *ngFor="let slide of slides; let i = index" 
+          [class.active]="currentSlide === i" 
+          (click)="goToSlide(i)"></span>
+  </div>
+</div>

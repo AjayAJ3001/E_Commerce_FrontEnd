@@ -1,0 +1,20 @@
+<div class="modal-overlay" *ngIf="(cartModal$ | async)?.show" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()" *ngIf="cartModal$ | async as modal">
+        <button class="close-btn" (click)="closeModal()">×</button>
+
+        <div class="modal-body">
+            <img [src]="modal.product?.imageUrl" [alt]="modal.product?.name" class="product-image">
+
+            <h3 class="product-name">{{ modal.product?.name }}</h3>
+
+            <p class="success-message">
+                <span class="check-icon">✓</span>
+                has been added to cart
+            </p>
+
+            <button class="view-cart-btn" (click)="viewCart()">
+                View In Cart
+            </button>
+        </div>
+    </div>
+</div>

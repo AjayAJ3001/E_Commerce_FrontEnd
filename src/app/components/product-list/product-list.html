@@ -1,0 +1,187 @@
+<div class="product-container">
+    <header class="header">
+        <h1>{{ title }}</h1>
+        <p>Discover our latest arrivals tailored for you.</p>
+    </header>
+
+    <!-- Shops Section Removed -->
+
+    <!-- Best Deals Section -->
+    <section class="section deals-section" *ngIf="!searchQuery && !selectedCategory && (bestDeals$ | async) as deals">
+        <h2 class="section-title">Best Deals for You</h2>
+        <div class="product-grid" *ngIf="deals.length > 0">
+            <div class="product-card"
+                *ngFor="let product of deals | slice:0:(showAllDeals ? deals.length : INITIAL_LIMIT)">
+                <div class="image-wrapper" (click)="openDetails(product)">
+                    <span class="discount-badge">BEST DEAL</span>
+                    <button class="like-button" [class.active]="isLiked(product)"
+                        (click)="toggleLike(product); $event.stopPropagation()">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                    </button>
+                    <img [src]="product.imageUrl" [alt]="product.name" class="product-image"
+                        (error)="handleImageError($event)">
+                </div>
+                <div class="product-info">
+                    <div class="category-tag">{{ product.category }}</div>
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <div class="price-row">
+                        <div class="prices">
+                            <span class="current-price">{{ product.price | currency:'INR' }}</span>
+                            <span class="original-price" *ngIf="product.originalPrice">{{ product.originalPrice |
+                                currency:'INR' }}</span>
+                        </div>
+                        <button class="add-btn" (click)="addToCart(product)">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="view-more-container" *ngIf="deals.length > INITIAL_LIMIT">
+            <button class="view-more-btn" (click)="toggleDeals()">
+                {{ showAllDeals ? 'Show Less' : 'See More Deals' }}
+                <span class="btn-icon" [class.rotated]="showAllDeals">↓</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Popular Section -->
+    <section id="popular-section" class="section popular-section"
+        *ngIf="!searchQuery && !selectedCategory && (popularProducts$ | async) as popular">
+        <h2 class="section-title">Trending Now</h2>
+        <div class="product-grid" *ngIf="popular.length > 0">
+            <div class="product-card"
+                *ngFor="let product of popular | slice:0:(showAllPopular ? popular.length : INITIAL_LIMIT)">
+                <div class="image-wrapper" (click)="openDetails(product)">
+                    <button class="like-button" [class.active]="isLiked(product)"
+                        (click)="toggleLike(product); $event.stopPropagation()">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                    </button>
+                    <img [src]="product.imageUrl" [alt]="product.name" class="product-image"
+                        (error)="handleImageError($event)">
+                </div>
+                <div class="product-info">
+                    <div class="meta-row">
+                        <div class="rating"><span class="star">⭐</span><span class="rating-text">4.9 (120)</span></div>
+                        <div class="sold-count">By: Top Seller</div>
+                    </div>
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <div class="price-row">
+                        <div class="prices">
+                            <span class="current-price">{{ product.price | currency:'INR' }}</span>
+                        </div>
+                        <button class="add-btn" (click)="addToCart(product)">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="view-more-container" *ngIf="popular.length > INITIAL_LIMIT">
+            <button class="view-more-btn" (click)="togglePopular()">
+                {{ showAllPopular ? 'Show Less' : 'See More Trending' }}
+                <span class="btn-icon" [class.rotated]="showAllPopular">↓</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Product List -->
+    <section id="main-products" class="section main-list-section">
+        <h2 class="section-title" *ngIf="selectedCategory">{{ selectedCategory | titlecase }} Collection</h2>
+        <h2 class="section-title" *ngIf="!selectedCategory">Just for You</h2>
+
+        <ng-container *ngIf="products$ | async as products; else loading">
+            <div class="product-grid" *ngIf="products.length > 0">
+                <div class="product-card"
+                    *ngFor="let product of products | slice:0:(showAllProducts ? products.length : PRODUCTS_INITIAL_LIMIT)">
+                    <div class="image-wrapper" (click)="openDetails(product)">
+                        <span class="discount-badge" *ngIf="product.isOffer">16.67% OFF</span>
+                        <button class="like-button" [class.active]="isLiked(product)"
+                            (click)="toggleLike(product); $event.stopPropagation()">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                            </svg>
+                        </button>
+                        <img [src]="product.imageUrl" [alt]="product.name" class="product-image"
+                            (error)="handleImageError($event)">
+                    </div>
+
+                    <div class="product-info">
+                        <div class="meta-row">
+                            <div class="rating">
+                                <span class="star">⭐</span>
+                                <span class="rating-text">5.0 (20)</span>
+                            </div>
+                            <div class="sold-count">Sold: 50</div>
+                        </div>
+                        <div class="category-tag">{{ product.category }}</div>
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <div class="price-row">
+                            <div class="prices">
+                                <span class="current-price">{{ product.price | currency:'INR' }}</span>
+                                <span class="original-price" *ngIf="product.originalPrice">{{ product.originalPrice |
+                                    currency:'INR' }}</span>
+                            </div>
+                            <button class="add-btn" (click)="addToCart(product)">
+                                Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="view-more-container" *ngIf="products.length > PRODUCTS_INITIAL_LIMIT">
+                <button class="view-more-btn" (click)="toggleProducts()">
+                    {{ showAllProducts ? 'Show Less' : 'See More Products' }}
+                    <span class="btn-icon" [class.rotated]="showAllProducts">↓</span>
+                </button>
+            </div>
+            <div class="no-products" *ngIf="products.length === 0">
+                <div class="empty-state">
+                    <span class="empty-icon">🔍</span>
+                    <h3>No products found</h3>
+                    <p>We couldn't find any products in the {{ selectedCategory }} category.</p>
+                </div>
+            </div>
+        </ng-container>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contacts-section" class="section contacts-section" *ngIf="!searchQuery && !selectedCategory">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-card">
+            <div class="contact-details">
+                <div class="contact-row">
+                    <span class="icon">📍</span>
+                    <div>
+                        <strong>Address</strong>
+                        <p>Nandambakkam, Chennai</p>
+                    </div>
+                </div>
+                <div class="contact-row">
+                    <span class="icon">📞</span>
+                    <div>
+                        <strong>Phone</strong>
+                        <p>+91 987 654 3210</p>
+                    </div>
+                </div>
+                <div class="contact-row">
+                    <span class="icon">✉️</span>
+                    <div>
+                        <strong>Email</strong>
+                        <p>support@shopmaster.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <ng-template #loading>
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading products...</p>
+        </div>
+    </ng-template>
+</div>

@@ -1,0 +1,46 @@
+<div class="modal-overlay" *ngIf="(modal$ | async)?.show" (click)="close()">
+    <div class="modal-content" (click)="$event.stopPropagation()" *ngIf="modal$ | async as modal">
+        <button class="close-btn" (click)="close()">×</button>
+
+        <div class="product-grid" *ngIf="modal.product">
+            <div class="product-image-container">
+                <img [src]="modal.product.imageUrl" [alt]="modal.product.name" class="product-image">
+            </div>
+
+            <div class="product-info">
+                <span class="category-tag">{{ modal.product.category }}</span>
+                <h2 class="product-title">{{ modal.product.name }}</h2>
+
+                <div class="price-section">
+                    <span class="current-price">{{ modal.product.price | currency:'INR' }}</span>
+                    <span class="original-price" *ngIf="modal.product.isOffer">
+                        {{ (modal.product.price * 1.2) | currency:'INR' }}
+                    </span>
+                    <span class="discount-badge" *ngIf="modal.product.isOffer">20% OFF</span>
+                </div>
+
+                <p class="description">{{ modal.product.description || 'Fresh and high quality product sourced directly
+                    from the best farms/suppliers. Great for your daily needs.' }}</p>
+
+                <div class="features-list">
+                    <div class="feature">
+                        <span class="icon">✅</span>
+                        <span>In Stock</span>
+                    </div>
+                    <div class="feature">
+                        <span class="icon">🚚</span>
+                        <span>Fast Delivery</span>
+                    </div>
+                    <div class="feature">
+                        <span class="icon">⭐</span>
+                        <span>Quality Assured</span>
+                    </div>
+                </div>
+
+                <button class="add-btn" (click)="addToCart(modal.product)">
+                    Add to Cart - {{ modal.product.price | currency:'INR' }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="side-cart-overlay" *ngIf="isOpen$ | async" (click)="close()"></div>
+
+<div class="side-cart" [class.open]="isOpen$ | async">
+    <div class="cart-header">
+        <div class="header-content">
+            <span class="cart-icon">🛒</span>
+            <h2>My Cart</h2>
+            <span class="item-count" *ngIf="cartItems$ | async as items">({{ items.length }} items)</span>
+        </div>
+        <button class="close-btn" (click)="close()">×</button>
+    </div>
+
+    <div class="cart-body">
+        <div *ngIf="(cartItems$ | async)?.length === 0" class="empty-cart">
+            <span class="empty-icon">🛒</span>
+            <h3>Your cart is empty</h3>
+            <p>Add some products to get started!</p>
+        </div>
+
+        <div *ngIf="cartItems$ | async as items" class="cart-items">
+            <div *ngFor="let item of items" class="cart-item">
+                <img [src]="item.imageUrl" [alt]="item.name" class="item-image">
+
+                <div class="item-details">
+                    <h4 class="item-name">{{ item.name }}</h4>
+                    <p class="item-price">{{ item.price | currency:'INR' }}</p>
+
+                    <div class="quantity-controls">
+                        <button class="qty-btn" (click)="updateQuantity(item.id, -1)">−</button>
+                        <span class="quantity">{{ item.quantity }}</span>
+                        <button class="qty-btn" (click)="updateQuantity(item.id, 1)">+</button>
+                    </div>
+                </div>
+
+                <button class="remove-btn" (click)="removeItem(item.id)">🗑️</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-footer" *ngIf="(cartItems$ | async)?.length! > 0">
+        <div class="total-section">
+            <span class="total-label">Cart Amount</span>
+            <span class="total-amount">{{ cartTotal$ | async | currency:'INR' }}</span>
+        </div>
+
+        <button class="checkout-btn" routerLink="/checkout" (click)="close()">
+            Proceed to Checkout →
+        </button>
+    </div>
+</div>

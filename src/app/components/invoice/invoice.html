@@ -1,0 +1,110 @@
+<div class="page-background">
+  <div class="invoice-container">
+    <div class="invoice-header">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M22 4L12 14.01l-3-3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <h1>{{ invoiceData ? 'Order Successful!' : 'Processing Order...' }}</h1>
+      <p>{{ invoiceData ? 'Thank you for your purchase. Your order has been confirmed.' : 'Please wait while we prepare
+        your invoice.' }}</p>
+    </div>
+
+    <div class="invoice-card" id="printable-area">
+      <div class="card-top">
+        <div class="brand">
+          <div class="brand-name-group">
+            <span class="brand-vega">VEGA</span>
+            <span class="brand-intellisoft">INTELLISOFT</span>
+          </div>
+          <span class="brand-slogan">Innovation & Excellence</span>
+        </div>
+        <div class="order-meta">
+          <div class="meta-item">
+            <span class="label">Order ID</span>
+            <span class="value">#{{ (invoiceData?.orderId || '').toString().slice(-8) || 'N/A' }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="label">Date</span>
+            <span class="value">{{ (invoiceData?.orderDate || invoiceData?.processedAt) | date:'mediumDate' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="customer-info" *ngIf="invoiceData">
+        <div class="info-group">
+          <h3>Billed To</h3>
+          <p>{{ invoiceData.firstName || 'Guest' }} {{ invoiceData.lastName || 'User' }}</p>
+          <p>{{ invoiceData.email || 'No email provided' }}</p>
+          <p>{{ invoiceData.phone }}</p>
+        </div>
+        <div class="info-group">
+          <h3>Shipped To</h3>
+          <p>{{ invoiceData.address || 'Address missing' }}</p>
+          <p>{{ invoiceData.city ? invoiceData.city + ', ' + (invoiceData.zipCode || '') : '' }}</p>
+          <p>{{ invoiceData.country }}</p>
+        </div>
+      </div>
+
+      <div class="items-table" *ngIf="invoiceData?.items?.length">
+        <div class="table-header">
+          <span>Item</span>
+          <span class="text-right">Qty</span>
+          <span class="text-right">Price</span>
+          <span class="text-right">Total</span>
+        </div>
+        <div class="table-row" *ngFor="let item of invoiceData.items">
+          <span class="item-name">{{ item.name }}</span>
+          <span class="text-right">{{ item.quantity }}</span>
+          <span class="text-right">{{ item.price | currency:'INR' }}</span>
+          <span class="text-right font-bold">{{ (item.price * item.quantity) | currency:'INR' }}</span>
+        </div>
+        <div *ngIf="!invoiceData.items?.length" style="padding: 1rem; text-align: center; color: #9ca3af;">
+          No items found in this order.
+        </div>
+      </div>
+
+      <div class="summary-totals" *ngIf="invoiceData">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <span>{{ getSubtotal() | currency:'INR' }}</span>
+        </div>
+        <div class="total-row">
+          <span>Shipping</span>
+          <span>{{ getShipping() | currency:'INR' }}</span>
+        </div>
+        <div class="total-row" *ngIf="invoiceData.discount">
+          <span style="color: #10b981;">Coupon Discount</span>
+          <span style="color: #10b981;">-{{ invoiceData.discount | currency:'INR' }}</span>
+        </div>
+        <div class="total-row">
+          <span>Tax</span>
+          <span>{{ getTax() | currency:'INR' }}</span>
+        </div>
+        <div class="total-row grand-total">
+          <span>Total Amount</span>
+          <span>{{ (invoiceData.total || getSubtotal()) | currency:'INR' }}</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <p>If you have any questions about this order, please contact<br>support@vegaintellisoft.com</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="action-btn primary" (click)="downloadInvoice()" [disabled]="isDownloading">
+        <span class="icon" *ngIf="!isDownloading">⬇️</span>
+        <span class="icon rotating" *ngIf="isDownloading">⏳</span>
+        {{ isDownloading ? 'Generating PDF...' : 'Download PDF' }}
+      </button>
+      <button class="action-btn secondary" (click)="continueShopping()">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+</div>

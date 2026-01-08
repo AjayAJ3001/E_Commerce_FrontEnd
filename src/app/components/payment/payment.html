@@ -1,0 +1,122 @@
+<div class="page-background">
+  <div class="payment-container" *ngIf="orderData">
+    <div class="payment-header">
+      <h2>Secure Checkout</h2>
+      <p>Choose your preferred payment method</p>
+    </div>
+
+    <div class="payment-content">
+      <!-- Left Column: Payment Form -->
+      <div class="payment-card">
+        <form [formGroup]="paymentForm">
+          <div class="section-title">
+            <span class="step-num">1</span>
+            <h3>Select Payment Method</h3>
+          </div>
+
+          <div class="payment-methods-grid">
+            <label class="method-card" [class.selected]="paymentForm.get('paymentMethod')?.value === 'upi'">
+              <input type="radio" formControlName="paymentMethod" value="upi">
+              <div class="method-icon">📱</div>
+              <div class="method-label">
+                <span class="name">UPI Payment</span>
+                <span class="desc">GPay, PhonePe, Paytm</span>
+              </div>
+              <span class="check-mark">✓</span>
+            </label>
+
+            <label class="method-card" [class.selected]="paymentForm.get('paymentMethod')?.value === 'bank'">
+              <input type="radio" formControlName="paymentMethod" value="bank">
+              <div class="method-icon">🏦</div>
+              <div class="method-label">
+                <span class="name">Net Banking</span>
+                <span class="desc">All major Indian banks</span>
+              </div>
+              <span class="check-mark">✓</span>
+            </label>
+
+            <label class="method-card" [class.selected]="paymentForm.get('paymentMethod')?.value === 'cod'">
+              <input type="radio" formControlName="paymentMethod" value="cod">
+              <div class="method-icon">💵</div>
+              <div class="method-label">
+                <span class="name">Cash on Delivery</span>
+                <span class="desc">Pay when you receive</span>
+              </div>
+              <span class="check-mark">✓</span>
+            </label>
+          </div>
+
+          <!-- UPI Input Field -->
+          <div class="method-details-box" *ngIf="paymentForm.get('paymentMethod')?.value === 'upi'">
+            <div class="form-group">
+              <label>Enter your UPI ID</label>
+              <div class="input-with-icon">
+                <span class="input-icon">⚡</span>
+                <input type="text" formControlName="upiId" placeholder="username@upi" class="modern-input">
+              </div>
+              <p class="input-hint">A payment request will be sent to this ID</p>
+            </div>
+          </div>
+
+          <div class="section-title mt-4">
+            <span class="step-num">2</span>
+            <h3>Apply Coupon</h3>
+          </div>
+
+          <div class="coupon-box">
+            <div class="input-with-button">
+              <input type="text" formControlName="couponCode" placeholder="Enter Coupon Code (e.g. READY10)"
+                class="modern-input">
+              <button type="button" class="apply-btn" (click)='applyCoupon()'>Apply</button>
+            </div>
+            <div class="coupon-feedback" *ngIf="appliedCoupon">
+              <span class="success-tag">✓ Applied: {{ appliedCoupon }}</span>
+              <span class="saving-text">You are saving {{ discountAmount | currency:'INR' }}!</span>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Column: Order Summary -->
+      <div class="summary-card">
+        <h3>Order Summary</h3>
+
+        <div class="summary-details">
+          <div class="detail-row">
+            <span>Subtotal</span>
+            <span>{{ subtotal | currency:'INR' }}</span>
+          </div>
+          <div class="detail-row" *ngIf="discountAmount > 0">
+            <span class="discount-label">Coupon Discount</span>
+            <span class="discount-value">-{{ discountAmount | currency:'INR' }}</span>
+          </div>
+          <div class="detail-row delivery">
+            <span>Delivery Fee</span>
+            <span class="free-text">FREE</span>
+          </div>
+          <div class="total-row">
+            <span>Total Payable</span>
+            <span class="grand-total">{{ finalTotal | currency:'INR' }}</span>
+          </div>
+        </div>
+
+        <div class="summary-section">
+          <h4>Delivering to:</h4>
+          <p class="address-text">
+            <strong>{{ orderData.firstName }} {{ orderData.lastName }}</strong><br>
+            {{ orderData.address }}<br>
+            {{ orderData.city }}, {{ orderData.zipCode }}
+          </p>
+        </div>
+
+        <button class="pay-btn primary" (click)="processPayment()" [disabled]="isProcessing">
+          <span *ngIf="!isProcessing">Place Order & Pay</span>
+          <span *ngIf="isProcessing">Processing...</span>
+          <span class="btn-shine"></span>
+        </button>
+
+        <p class="secure-text">🔒 100% Secure & Encrypted Payments</p>
+      </div>
+    </div>
+  </div>
+</div>

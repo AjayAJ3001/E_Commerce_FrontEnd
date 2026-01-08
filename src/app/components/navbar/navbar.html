@@ -1,0 +1,96 @@
+<!-- Main Header (Top Row) -->
+<header class="main-header">
+    <div class="header-content">
+        <!-- Logo -->
+        <div class="logo">
+            <div class="logo-wrapper">
+                <img src="https://img.icons8.com/color/96/shopping-bag.png" alt="Logo" class="logo-bag-icon">
+                <div class="logo-accent-bag"></div>
+            </div>
+            <div class="logo-text-group">
+                <div class="brand-top">VEGA</div>
+                <div class="brand-bottom">INTELLISOFT</div>
+            </div>
+        </div>
+
+        <div class="nav-divider"></div>
+
+        <!-- Location -->
+        <div class="location-selector" (click)="fetchUserLocation()" title="Click to update location">
+            <span class="location-pin">📍</span>
+            <span class="location-text">{{ currentLocation }}</span>
+        </div>
+
+        <!-- Spacer -->
+        <div style="flex: 1;"></div>
+
+        <!-- Actions -->
+        <div class="header-actions">
+            <div class="action-btn wishlist" (click)="openWishlist()">
+                <span class="icon">♡</span>
+                <span class="text">Wishlist</span>
+                <span class="badge" *ngIf="(wishlistCount$ | async)! > 0">{{ wishlistCount$ | async }}</span>
+                <span class="badge" *ngIf="!((wishlistCount$ | async)! > 0)">0</span>
+            </div>
+            <!-- Cart -->
+            <div class="action-btn cart" (click)="openCart()">
+                <span class="icon">🛒</span>
+                <span class="text">My Cart</span>
+                <span class="badge" *ngIf="(cartItemCount$ | async)! > 0">{{ cartItemCount$ | async }}</span>
+                <span class="badge" *ngIf="!((cartItemCount$ | async)! > 0)">0</span>
+            </div>
+
+            <!-- User Profile / Login -->
+            <div class="user-section" *ngIf="currentUser$ | async as user; else loginButton">
+                <div class="profile-dropdown" [class.active]="isDropdownOpen">
+                    <div class="profile-trigger" (click)="toggleDropdown()">
+                        <div class="profile-icon">{{ user.name.charAt(0).toUpperCase() }}</div>
+                        <span class="user-name">{{ user.name }}</span>
+                    </div>
+                    <div class="dropdown-menu">
+                        <div class="menu-header">
+                            <strong>Hello, {{ user.name }}</strong>
+                        </div>
+                        <div class="menu-divider"></div>
+                        <a class="dropdown-item" (click)="logout()">
+                            <span>🚪</span> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <ng-template #loginButton>
+                <div class="action-btn login-btn" (click)="openLoginModal()">
+                    <span class="icon">👤</span>
+                    <span class="text">Login</span>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</header>
+
+<!-- Navigation Bar (Bottom Row) -->
+<nav class="main-nav">
+    <div class="nav-content">
+        <ul class="nav-links">
+            <li><a href="#" [class.active]="activeCategory === ''"
+                    (click)="selectCategory(''); $event.preventDefault()">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Categories ▾</a>
+                <ul class="dropdown-menu">
+                    <li *ngFor="let cat of categories">
+                        <a href="#" (click)="selectCategory(cat.value); $event.preventDefault()">{{ cat.name }}</a>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="#" (click)="scrollToSection('main-products'); $event.preventDefault()">Products</a></li>
+            <li><a href="#" (click)="scrollToSection('popular-section'); $event.preventDefault()">Most Popular</a></li>
+            <li><a href="#" (click)="selectCategory('offers'); $event.preventDefault()">Best Deal</a></li>
+            <li><a href="#" (click)="scrollToSection('contacts-section'); $event.preventDefault()">Contact</a></li>
+        </ul>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search for products..." [(ngModel)]="searchText" (keyup.enter)="onSearch()">
+            <button class="search-btn" (click)="onSearch()">🔍</button>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,141 @@
+<div class="page-background">
+  <div class="checkout-container">
+    <!-- Progress Stepper -->
+    <div class="stepper">
+      <div class="step active">
+        <div class="step-circle">1</div>
+        <div class="step-label">Shipping</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <div class="step-label">Payment</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <div class="step-label">Confirmation</div>
+      </div>
+    </div>
+
+    <div class="checkout-grid">
+      <!-- Left Column: Form -->
+      <div class="form-section fade-in-up">
+        <div class="card-header">
+          <h2>Shipping Information</h2>
+          <p>Enter your delivery details</p>
+        </div>
+
+        <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+          <div class="form-row">
+            <div class="form-group half">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" formControlName="firstName" placeholder="John"
+                [class.error-input]="isFieldInvalid('firstName')">
+            </div>
+            <div class="form-group half">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" formControlName="lastName" placeholder="Doe"
+                [class.error-input]="isFieldInvalid('lastName')">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group half">
+              <label for="email">User ID / Email</label>
+              <input type="email" id="email" formControlName="email" placeholder="john@example.com"
+                [class.error-input]="isFieldInvalid('email')">
+            </div>
+            <div class="form-group half">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" formControlName="phone" placeholder="+1 234 567 8900"
+                [class.error-input]="isFieldInvalid('phone')">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-with-action">
+              <label for="address">Address</label>
+              <button type="button" class="location-btn" (click)="useCurrentLocation()" [disabled]="isLocationLoading">
+                <span *ngIf="!isLocationLoading">📍 Use Current Location</span>
+                <span *ngIf="isLocationLoading">⏳ Fetching...</span>
+              </button>
+            </div>
+            <input type="text" id="address" formControlName="address" placeholder="123 Main St"
+              [class.error-input]="isFieldInvalid('address')">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group third">
+              <label for="city">City</label>
+              <input type="text" id="city" formControlName="city" placeholder="New York"
+                [class.error-input]="isFieldInvalid('city')">
+            </div>
+            <div class="form-group third">
+              <label for="zipCode">ZIP Code</label>
+              <input type="text" id="zipCode" formControlName="zipCode" placeholder="10001"
+                [class.error-input]="isFieldInvalid('zipCode')">
+            </div>
+            <div class="form-group third">
+              <label for="country">Country</label>
+              <select id="country" formControlName="country" [class.error-input]="isFieldInvalid('country')">
+                <option value="">Select</option>
+                <option value="US">United States</option>
+                <option value="IN">India</option>
+                <option value="UK">United Kingdom</option>
+                <option value="CA">Canada</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Column: Order Summary -->
+      <div class="summary-section fade-in-up delay-1">
+        <div class="summary-card">
+          <h3>Order Summary</h3>
+
+          <div class="cart-items-scroll">
+            <div class="summary-item" *ngFor="let item of cartItems$ | async">
+              <div class="item-info">
+                <div class="item-img-placeholder">
+                  <img [src]="item.imageUrl" [alt]="item.name">
+                </div>
+                <div class="item-details">
+                  <span class="item-name">{{ item.name }}</span>
+                  <span class="item-qty">Qty: {{ item.quantity }}</span>
+                </div>
+              </div>
+              <span class="item-price">{{ (item.price * item.quantity) | currency:'INR' }}</span>
+            </div>
+          </div>
+
+          <div class="summary-totals">
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <span>{{ getTotal() | currency:'INR' }}</span>
+            </div>
+            <div class="summary-line">
+              <span>Shipping</span>
+              <span>{{ getShipping() | currency:'INR' }}</span>
+            </div>
+            <div class="summary-line">
+              <span>Tax (10%)</span>
+              <span>{{ getTax() | currency:'INR' }}</span>
+            </div>
+            <div class="summary-line total">
+              <span>Total</span>
+              <span class="total-amount">{{ getFinalTotal() | currency:'INR' }}</span>
+            </div>
+          </div>
+
+          <button class="place-order-btn" [disabled]="checkoutForm.invalid" (click)="onSubmit()">
+            Place Order & Pay
+          </button>
+
+          <p class="secure-text">🔒 Secure Checkout</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

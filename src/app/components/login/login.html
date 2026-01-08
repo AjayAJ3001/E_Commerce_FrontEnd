@@ -1,0 +1,67 @@
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h1>{{ isLoginMode ? 'Welcome Back' : 'Create Account' }}</h1>
+            <p>{{ isLoginMode ? 'Login to continue shopping' : 'Register to start shopping' }}</p>
+        </div>
+
+        <!-- Login Form -->
+        <form *ngIf="isLoginMode" (ngSubmit)="onLogin()" class="auth-form">
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" [(ngModel)]="loginEmail" name="loginEmail"
+                    placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" [(ngModel)]="loginPassword" name="loginPassword"
+                    placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Login</button>
+        </form>
+
+        <!-- Register Form -->
+        <form *ngIf="!isLoginMode" (ngSubmit)="onRegister()" class="auth-form">
+            <div class="form-group">
+                <label for="registerName">Full Name</label>
+                <input type="text" id="registerName" [(ngModel)]="registerName" name="registerName"
+                    placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="registerEmail">Email</label>
+                <input type="email" id="registerEmail" [(ngModel)]="registerEmail" name="registerEmail"
+                    placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="registerPassword">Password</label>
+                <input type="password" id="registerPassword" [(ngModel)]="registerPassword" name="registerPassword"
+                    placeholder="Create a password (min 6 characters)" required>
+            </div>
+
+            <div class="form-group">
+                <label for="registerConfirmPassword">Confirm Password</label>
+                <input type="password" id="registerConfirmPassword" [(ngModel)]="registerConfirmPassword"
+                    name="registerConfirmPassword" placeholder="Confirm your password" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Register</button>
+        </form>
+
+        <div class="toggle-mode">
+            <p>
+                {{ isLoginMode ? "Don't have an account?" : "Already have an account?" }}
+                <a (click)="toggleMode()" class="toggle-link">
+                    {{ isLoginMode ? 'Register here' : 'Login here' }}
+                </a>
+            </p>
+        </div>
+
+        <div class="guest-link">
+            <a routerLink="/" class="back-link">← Continue as Guest</a>
+        </div>
+    </div>
+</div>
